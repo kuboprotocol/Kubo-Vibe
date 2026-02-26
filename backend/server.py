@@ -247,7 +247,50 @@ async def generate_complete_app(request: GenerateAppRequest):
     try:
         print(f"🚀 Generating app: {request.prompt[:50]}...")
         
-        data = await generate_app_with_ai(request)
+        # Add timeout wrapper
+        try:
+            data = await asyncio.wait_for(
+                generate_app_with_ai(request),
+                timeout=90.0  # 90 seconds timeout
+            )
+        except asyncio.TimeoutError:
+            print("⏱️ Generation timeout, returning fallback...")
+            # Return a simple fallback app
+            data = {
+                "description": "Simple Counter App (Fallback)",
+                "framework": "react",
+                "backend": "node",
+                "blockchain": "none",
+                "files": [
+                    {
+                        "path": "index.html",
+                        "content": """<!DOCTYPE html>
+<html><head><title>Counter App</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+</head><body><div id="root"></div><script type="text/babel">
+const App = () => {
+  const [count, setCount] = React.useState(0);
+  return <div className="min-h-screen bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+    <div className="bg-white p-12 rounded-2xl shadow-2xl text-center">
+      <h1 className="text-6xl font-bold mb-8">{count}</h1>
+      <div className="space-x-4">
+        <button onClick={() => setCount(count - 1)} className="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600">-</button>
+        <button onClick={() => setCount(0)} className="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600">Reset</button>
+        <button onClick={() => setCount(count + 1)} className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600">+</button>
+      </div>
+    </div>
+  </div>};
+ReactDOM.render(<App />, document.getElementById('root'));
+</script></body></html>""",
+                        "language": "html"
+                    }
+                ],
+                "features": ["Counter with increment/decrement", "Reset button", "Modern UI"],
+                "setup": ["Open index.html in browser"]
+            }
         
         # Save to database
         project_id = str(uuid.uuid4())
@@ -283,6 +326,8 @@ async def generate_complete_app(request: GenerateAppRequest):
         }
     except Exception as e:
         print(f"❌ Generation error: {e}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(500, f"Generation failed: {str(e)}")
 
 @app.get("/api/projects")
