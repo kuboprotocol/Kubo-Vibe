@@ -215,11 +215,14 @@ Return ONLY the JSON, no markdown."""
     
     try:
         data = json.loads(response)
-    except:
+    except json.JSONDecodeError:
         # Try to find JSON in response
         match = re.search(r'\{[\s\S]*\}', response)
         if match:
-            data = json.loads(match.group(0))
+            try:
+                data = json.loads(match.group(0))
+            except json.JSONDecodeError:
+                raise HTTPException(500, "Invalid JSON from AI")
         else:
             raise HTTPException(500, "Invalid JSON from AI")
     
