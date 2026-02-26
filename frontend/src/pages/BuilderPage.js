@@ -185,6 +185,24 @@ export default function BuilderPage() {
               )}
 
               <div className="space-y-4">
+                {/* Quick Templates */}
+                <div className="p-4 bg-background-tertiary rounded-lg border border-white/5">
+                  <p className="font-semibold text-sm text-white mb-3 uppercase tracking-wider">Quick Start Templates:</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {Object.entries(APP_TEMPLATES).slice(0, 6).map(([key, template]) => (
+                      <button
+                        key={key}
+                        onClick={() => setPrompt(template.prompt)}
+                        className="p-3 text-left bg-background-secondary hover:bg-white/5 border border-white/5 rounded-lg transition-colors"
+                      >
+                        <div className="text-lg mb-1">{template.icon}</div>
+                        <p className="text-xs font-semibold text-white">{template.name}</p>
+                        <p className="text-xs text-text-muted line-clamp-1">{template.description}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {showSettings && (
                   <div className="p-4 bg-background-tertiary rounded-lg border border-white/5 space-y-3">
                     <p className="font-semibold text-sm text-white mb-2">Include Features:</p>
