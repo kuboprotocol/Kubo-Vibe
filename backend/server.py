@@ -172,11 +172,20 @@ NO markdown, NO extra text, JUST JSON."""
 
 Required features:{features_str if features_str else " Standard features"}
 
-Generate:
-- React frontend with Tailwind CSS
-- Professional, modern UI
-- Working components
-- Proper file structure
+Generate a COMPLETE, WORKING React application with:
+- **index.html**: Full HTML with CDN links for React, ReactDOM, and Tailwind CSS
+- **App.js**: Main React component with all functionality
+- **styles.css**: Complete CSS with Tailwind utilities and custom styles
+- **Additional components**: If needed, create separate component files
+
+IMPORTANT:
+1. Use React 18 with CDN (https://unpkg.com/react@18/umd/react.production.min.js)
+2. Use Babel standalone for JSX (https://unpkg.com/@babel/standalone/babel.min.js)
+3. Include Tailwind CSS CDN (https://cdn.tailwindcss.com)
+4. Make it BEAUTIFUL with gradients, shadows, animations
+5. Make it FUNCTIONAL - all buttons, inputs, forms must work
+6. Use modern UI patterns and dark mode if appropriate
+7. Add proper event handlers and state management
 
 Return ONLY the JSON, no markdown."""
     
