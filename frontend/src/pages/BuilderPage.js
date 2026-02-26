@@ -24,6 +24,7 @@ export default function BuilderPage() {
   const [generatedData, setGeneratedData] = useState(null);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('preview');
+  const [selectedFile, setSelectedFile] = useState(null);
   
   // Settings
   const [includeAuth, setIncludeAuth] = useState(false);
