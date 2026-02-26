@@ -54,6 +54,9 @@ export default function BuilderPage() {
 
       if (response.data.success) {
         setGeneratedData(response.data.data);
+        if (response.data.data.files && response.data.data.files.length > 0) {
+          setSelectedFile(response.data.data.files[0]);
+        }
         toast.success('Application generated successfully! 🎉');
         setActiveTab('preview');
       } else {
