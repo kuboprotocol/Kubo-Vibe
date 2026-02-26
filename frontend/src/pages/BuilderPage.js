@@ -284,58 +284,44 @@ export default function BuilderPage() {
                 </div>
               </motion.div>
             ) : (
-              <Tabs value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="mb-4 bg-background-secondary border border-white/5">
-                  <TabsTrigger value="preview" className="data-[state=active]:bg-brand-primary">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Preview
-                  </TabsTrigger>
-                  <TabsTrigger value="code" className="data-[state=active]:bg-brand-primary">
-                    <Code2 className="w-4 h-4 mr-2" />
-                    Code
-                  </TabsTrigger>
-                </TabsList>
+              <div className="grid grid-cols-4 gap-4 h-[calc(100vh-200px)]">
+                {/* File Tree - Left */}
+                <div className="col-span-1 overflow-auto">
+                  <FileTree
+                    files={generatedData.files || []}
+                    selectedFile={selectedFile}
+                    onSelectFile={setSelectedFile}
+                  />
+                </div>
 
-                <TabsContent value="preview">
-                  <div className="glass-card p-6">
-                    <div className="bg-background-tertiary rounded-lg border border-white/5 p-8 min-h-[600px]">
-                      <h3 className="text-xl font-semibold text-white mb-4">
-                        {generatedData.description}
-                      </h3>
-                      <p className="text-text-secondary mb-6">
-                        Generated {generatedData.files?.length || 0} files using {generatedData.aiProvider} ({generatedData.aiModel})
-                      </p>
-                      <div className="grid gap-4">
-                        {generatedData.files?.slice(0, 5).map((file, i) => (
-                          <div key={i} className="p-4 bg-background-secondary rounded-lg border border-white/5">
-                            <p className="text-sm font-mono text-brand-electric mb-2">{file.path}</p>
-                            <p className="text-xs text-text-muted">
-                              {file.language} • {file.content.length} characters
-                            </p>
-                          </div>
-                        ))}
+                {/* Main Content - Right */}
+                <div className="col-span-3">
+                  <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col">
+                    <TabsList className="mb-4 bg-background-secondary border border-white/5">
+                      <TabsTrigger value="preview" className="data-[state=active]:bg-brand-primary">
+                        <Eye className="w-4 h-4 mr-2" />
+                        Live Preview
+                      </TabsTrigger>
+                      <TabsTrigger value="code" className="data-[state=active]:bg-brand-primary">
+                        <FileCode className="w-4 h-4 mr-2" />
+                        Code Editor
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="preview" className="flex-1 mt-0">
+                      <div className="glass-card h-full overflow-hidden">
+                        <AppPreview files={generatedData.files || []} />
                       </div>
-                    </div>
-                  </div>
-                </TabsContent>
+                    </TabsContent>
 
-                <TabsContent value="code">
-                  <div className="glass-card p-6">
-                    <div className="space-y-4">
-                      {generatedData.files?.map((file, i) => (
-                        <details key={i} className="bg-background-tertiary rounded-lg border border-white/5">
-                          <summary className="p-4 cursor-pointer font-mono text-sm text-brand-electric hover:text-white">
-                            {file.path}
-                          </summary>
-                          <pre className="p-4 text-xs text-text-secondary overflow-x-auto">
-                            <code>{file.content}</code>
-                          </pre>
-                        </details>
-                      ))}
-                    </div>
-                  </div>
-                </TabsContent>
-              </Tabs>
+                    <TabsContent value="code" className="flex-1 mt-0">
+                      <div className="glass-card h-full overflow-hidden">
+                        <CodePreview file={selectedFile} />
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </div>
+              </div>
             )}
           </div>
         </div>
