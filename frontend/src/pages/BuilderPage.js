@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Sparkles, ArrowLeft, Play, Save, Download, Settings, 
-  Loader2, AlertCircle, CheckCircle2, Code2, Eye 
+  Loader2, AlertCircle, CheckCircle2, Code2, Eye, FileCode 
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
@@ -11,6 +11,9 @@ import { Alert, AlertDescription } from '../components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { toast } from 'sonner';
 import axios from 'axios';
+import { CodePreview } from '../components/CodePreview';
+import { FileTree } from '../components/FileTree';
+import { AppPreview } from '../components/AppPreview';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
