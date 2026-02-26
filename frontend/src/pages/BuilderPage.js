@@ -14,6 +14,7 @@ import axios from 'axios';
 import { CodePreview } from '../components/CodePreview';
 import { FileTree } from '../components/FileTree';
 import { AppPreview } from '../components/AppPreview';
+import { APP_TEMPLATES } from '../templates/appTemplates';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
