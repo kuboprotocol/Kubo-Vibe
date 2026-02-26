@@ -44,13 +44,16 @@ export default function BuilderPage() {
     setError(null);
 
     try {
-      const response = await axios.post(`${API_URL}/api/complete/generate`, {
+      // Try quick generate first (instant response)
+      const response = await axios.post(`${API_URL}/api/quick-generate`, {
         prompt: prompt.trim(),
         includeAuth,
         includeBanking,
         includeIPFS,
         includeWeb3,
         preferredModel: 'gpt-5.2'
+      }, {
+        timeout: 10000 // 10 second timeout
       });
 
       if (response.data.success) {
